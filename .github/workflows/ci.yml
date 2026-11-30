@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: zizmorcore/zizmor-action@v0.8.1
+      - uses: zizmorcore/zizmor-action@v0.9.2
         with:
           # Fork PRs cannot upload SARIF; there the job fails on findings instead.
           advanced-security: ${{ !github.event.pull_request.head.repo.fork }}
@@ -52,7 +52,7 @@ jobs:
           format: sarif
           output: trivy.sarif
       - if: ${{ !github.event.pull_request.head.repo.fork }}
-        uses: github/codeql-action/upload-sarif@v4.39.3
+        uses: github/codeql-action/upload-sarif@v4.39.4
         with:
           sarif_file: trivy.sarif
           category: trivy
